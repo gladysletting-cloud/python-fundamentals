@@ -22,31 +22,36 @@ except json.JSONDecodeError:
     
     
 # Collect user input        
-name = str(input("Enter your product name:"))
-try:
-    quantity = int(input("Enter the product quantity:"))
-    price = float(input("Enter the product price:"))
+name = str(input("Enter your product name:")).strip()
+if not name:
+    print("Product name cannot be empty!")
+
+else:
+    try:
     
-    # checking if the product being added already exist
-    if name not in inventory: 
-        # add new product
-        inventory[name]= {
-            "quantity":quantity,
-            "price":price
-        }
-        print(f"Product {name} added successfully")
-        logging.info(f"Product {name} added successfully")
-        # save inventory to file.
-        with open("inventory.json", "w") as file:
-            json.dump(inventory, file, indent=4)
-        logging.info("Inventory saved successfully!")
-    else:
-        print(f"Product {name} already exist!")
-        logging.info(f"Product {name} already exist!")
+        quantity = int(input("Enter the product quantity:"))
+        price = float(input("Enter the product price:"))
         
-except ValueError:
-    print("Product price and quantity should be an integer!")
-    logging.error("Product price and quantity should be an integer!")
+        # checking if the product being added already exist
+        if name not in inventory: 
+            # add new product
+            inventory[name]= {
+                "quantity":quantity,
+                "price":price
+            }
+            print(f"Product {name} added successfully")
+            logging.info(f"Product {name} added successfully")
+            # save inventory to file.
+            with open("inventory.json", "w") as file:
+                json.dump(inventory, file, indent=4)
+            logging.info("Inventory saved successfully!")
+        else:
+            print(f"Product {name} already exist!")
+            logging.info(f"Product {name} already exist!")
+        
+    except ValueError:
+        print("Product price and quantity should be an integer!")
+        logging.error("Product price and quantity should be an integer!")
 
 # show inventory
 print(inventory)
